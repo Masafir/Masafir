@@ -8,15 +8,15 @@ POLICE = "'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFon
 
 # nom, accroche, deux lignes de description, trois couleurs de fond
 APPS = [
-    ("Hop", "Tout ouvrir en quelques lettres.", ["Barre de recherche en verre : applis, jeux,", "programmes de tout le PC, réglages, calculs."],
+    ("Hop", "Open anything in a few keystrokes.", ["A glass search bar for apps, games, settings,", "math and every program on your PC."],
      ("#4096ff", "#9650f5", "#ff5c80")),
-    ("Nid", "Chaque fenêtre à sa place.", ["Envoie les fenêtres sur le bon écran", "et les range en mosaïque en un clic."],
+    ("Nid", "Every window in its place.", ["Sends windows to the right screen", "and tiles them in one click."],
      ("#2563eb", "#0ea5e9", "#14b8a6")),
-    ("Mue", "Changer de format, pas de qualité.", ["Convertit images, audio, vidéo et documents,", "sans réencoder ce qui n'en a pas besoin."],
+    ("Mue", "Change the format, not the quality.", ["Converts images, audio, video and documents,", "and only re-encodes what it has to."],
      ("#7c3aed", "#db2777", "#f59e0b")),
-    ("Encre", "Remplir un PDF, vite et bien.", ["Écrire, cocher, signer et parapher", "un contrat ou un formulaire, hors ligne."],
+    ("Encre", "Fill in a PDF, fast and clean.", ["Type, tick, sign and initial", "contracts and forms, fully offline."],
      ("#1e40af", "#4f46e5", "#0891b2")),
-    ("Plume", "Un peu de mouvement sur le bureau.", ["Des fonds d'écran vidéo, un par écran,", "pensés pour consommer peu."],
+    ("Plume", "A little motion on your desktop.", ["Video wallpapers, one per screen,", "designed to go easy on resources."],
      ("#0f766e", "#2563eb", "#a855f7")),
 ]
 
@@ -66,20 +66,20 @@ def banniere():
     w, h = 840, 330
     o = [fond(w, h, 22, ("#4096ff", "#9650f5", "#ff5c80"))]
     o.append(f'<text x="420" y="92" text-anchor="middle" font-size="58" font-weight="700" fill="#fff" letter-spacing="-1">Masafir</text>')
-    o.append(f'<text x="420" y="128" text-anchor="middle" font-size="19" fill="#fff" fill-opacity=".86">Des petites applis Windows, natives et légères.</text>')
+    o.append(f'<text x="420" y="128" text-anchor="middle" font-size="19" fill="#fff" fill-opacity=".86">Small Windows apps, native and lightweight.</text>')
     # La barre de Hop, puis les icônes posées sur le même verre.
     x, y, bw, bh = 170, 160, 500, 130
     o.append(verre(x, y, bw, bh, 18, .34))
     o.append(f'<g fill="none" stroke="#7cc4ff" stroke-width="2.6" stroke-linecap="round"><circle cx="{x + 31}" cy="{y + 23}" r="7.5"/><path d="M{x + 36.6} {y + 28.6}l6.4 6.4"/></g>')
-    o.append(f'<text x="{x + 58}" y="{y + 33}" font-size="18" fill="#fff">mes applis</text>')
-    o.append(f'<rect class="curseur" x="{x + 145}" y="{y + 17}" width="1.8" height="21" fill="#fff"/>')
+    o.append(f'<text x="{x + 58}" y="{y + 33}" font-size="18" fill="#fff">my apps</text>')
+    o.append(f'<rect class="curseur" x="{x + 127}" y="{y + 17}" width="1.8" height="21" fill="#fff"/>')
     o.append(f'<rect x="{x}" y="{y + 52}" width="{bw}" height="1" fill="#fff" fill-opacity=".16"/>')
     pas = bw / len(APPS)
     for i, (nom, *_) in enumerate(APPS):
         cx = x + pas * (i + .5)
         o.append(f'<image x="{cx - 21:.0f}" y="{y + 61}" width="42" height="42" href="{icone(nom)}"/>')
         o.append(f'<text x="{cx:.0f}" y="{y + 119}" text-anchor="middle" font-size="12.5" fill="#fff" fill-opacity=".9">{nom}</text>')
-    return svg(w, h, "Masafir : des petites applis Windows, natives et légères", "\n".join(o))
+    return svg(w, h, "Masafir: small Windows apps, native and lightweight", "\n".join(o))
 
 
 def carte(nom, accroche, lignes, couleurs):
@@ -90,7 +90,7 @@ def carte(nom, accroche, lignes, couleurs):
     o.append(f'<text x="106" y="82" font-size="15" fill="#fff" fill-opacity=".95">{accroche}</text>')
     for i, l in enumerate(lignes):
         o.append(f'<text x="30" y="{128 + i * 23}" font-size="15.5" fill="#fff" fill-opacity=".9">{l}</text>')
-    return svg(w, h + 8, f"{nom} : {accroche}", "\n".join(o))
+    return svg(w, h + 8, f"{nom}: {accroche}", "\n".join(o))
 
 
 (ICI / "images" / "banniere.svg").write_bytes(banniere().encode())
