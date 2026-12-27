@@ -16,13 +16,19 @@ APPS = [
      ("#7c3aed", "#db2777", "#f59e0b")),
     ("Encre", "Fill in a PDF, fast and clean.", ["Type, tick, sign and initial", "contracts and forms, fully offline."],
      ("#1e40af", "#4f46e5", "#0891b2")),
+    ("Vélin", "Your books on any e-reader.", ["Turns PDFs into real e-books and sends", "them over Wi-Fi or USB, in the format you pick."],
+     ("#ea580c", "#db2777", "#7c3aed")),
     ("Plume", "A little motion on your desktop.", ["Video wallpapers, one per screen,", "designed to go easy on resources."],
      ("#0f766e", "#2563eb", "#a855f7")),
 ]
 
 
+def fichier(nom):
+    return nom.lower().replace("é", "e")
+
+
 def icone(nom):
-    return "data:image/png;base64," + base64.b64encode((ICI / "icones" / f"{nom.lower()}.png").read_bytes()).decode()
+    return "data:image/png;base64," + base64.b64encode((ICI / "icones" / f"{fichier(nom)}.png").read_bytes()).decode()
 
 
 def fond(w, h, rayon, couleurs, base="#0b1026"):
@@ -95,4 +101,4 @@ def carte(nom, accroche, lignes, couleurs):
 
 (ICI / "images" / "banniere.svg").write_bytes(banniere().encode())
 for app in APPS:
-    (ICI / "images" / f"{app[0].lower()}.svg").write_bytes(carte(*app).encode())
+    (ICI / "images" / f"{fichier(app[0])}.svg").write_bytes(carte(*app).encode())

@@ -10,6 +10,7 @@ Free and open source (MIT). Click a card to learn more and download. The apps' i
 <a href="https://github.com/Masafir/Nid"><img src="images/nid.svg" width="410" alt="Nid: arrange windows across several screens"></a>
 <a href="https://github.com/Masafir/Mue"><img src="images/mue.svg" width="410" alt="Mue: convert images, audio, video and documents"></a>
 <a href="https://github.com/Masafir/Encre"><img src="images/encre.svg" width="410" alt="Encre: fill in and sign PDFs offline"></a>
+<a href="https://github.com/Masafir/Velin"><img src="images/velin.svg" width="410" alt="Vélin: prepare books and send them to any e-reader"></a>
 <a href="https://github.com/Masafir/Plume"><img src="images/plume.svg" width="410" alt="Plume: video wallpapers"></a>
 </p>
 
